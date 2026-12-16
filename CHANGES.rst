@@ -4,7 +4,13 @@ Changelog
 1.1.0b2 (unreleased)
 --------------------
 
-- Nothing changed yet.
+- Support Zope 6.4 (Plone 6.2.4): raise the paranoid version check from
+  ``Zope < 6.3`` to ``Zope < 6.5``. ``ZPublisher/BaseRequest.py`` is
+  identical in Zope 6.2, 6.3 and 6.4.
+- Stop using ``pkg_resources``, which setuptools 82 removed (Plone 6.2.4 pins
+  setuptools 84): read the Zope version with ``importlib.metadata``, falling
+  back to ``pkg_resources`` only on Python < 3.8.
+  [cekk]
 
 
 1.1.0b1 (2026-08-27)
