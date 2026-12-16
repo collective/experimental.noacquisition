@@ -7,7 +7,9 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is now Ubuntu 26.04, where actions/setup-python has no
+    # Python 3.9 build: stay on 24.04 for the py39-plone60 leg.
+    runs-on: ubuntu-24.04
     strategy:
       # Don't hide the other legs when one fails.
       fail-fast: false
@@ -32,7 +34,9 @@ jobs:
         - ["3.11",  "py311-plone61"]
         - ["3.12",  "py312-plone61"]
         - ["3.13",  "py313-plone61"]
-        - ["3.10",  "py310-plone62"]
+        # py310-plone62 is commented out: Plone 6.2.4 (Products.CMFPlone,
+        # plone.base, AccessControl, ...) requires Python >= 3.11.
+        # - ["3.10",  "py310-plone62"]
         - ["3.11",  "py311-plone62"]
         - ["3.12",  "py312-plone62"]
         - ["3.13",  "py313-plone62"]
