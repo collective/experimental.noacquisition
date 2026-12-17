@@ -1,7 +1,7 @@
 Changelog
 =========
 
-1.1.0b2 (unreleased)
+1.1.0b2 (2026-12-17)
 --------------------
 
 - Support Zope 6.4 (Plone 6.2.4): raise the paranoid version check from
