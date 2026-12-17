@@ -17,7 +17,7 @@
 """
 
 import logging
-import pkg_resources
+import re
 from Acquisition import aq_base
 from Acquisition.interfaces import IAcquirer
 from Products.CMFCore.interfaces import IContentish
@@ -36,14 +36,28 @@ logger = logging.getLogger("experimental.noacquisition")
 # PARANOID VERSION CHECK: publishTraverse() below is a modified copy of
 # ZPublisher.BaseRequest.DefaultPublishTraverse.publishTraverse. Bail out
 # rather than risk silently diverging from upstream's behaviour on a Zope
-# version we haven't checked this copy against. Verified up to Zope 6.2
-# (Plone 6.2): its publishTraverse is unchanged since at least Zope 5.13.
-_ZOPE_VERSION = pkg_resources.parse_version(
-    pkg_resources.get_distribution("Zope").version
-)
-assert _ZOPE_VERSION < pkg_resources.parse_version("6.3"), (  # noqa: S101
+# version we haven't checked this copy against. Verified up to Zope 6.4
+# (Plone 6.2.4): its publishTraverse is unchanged since at least Zope 5.13.
+#
+# No pkg_resources here: setuptools >= 82 removed it, and Plone 6.2.4 pins
+# setuptools 84.
+try:
+    from importlib.metadata import version as _dist_version
+except ImportError:  # Python < 3.8
+    import pkg_resources
+
+    def _dist_version(name):
+        return pkg_resources.get_distribution(name).version
+
+
+def _major_minor(version):
+    return tuple(int(part) for part in re.match(r"(\d+)\.(\d+)", version).groups())
+
+
+_ZOPE_VERSION = _major_minor(_dist_version("Zope"))
+assert _ZOPE_VERSION < (6, 5), (  # noqa: S101
     "experimental.noacquisition's monkey patch has only been verified up "
-    "to Zope 6.2 (Plone 6.2). Consider the 2.x series of this package "
+    "to Zope 6.4 (Plone 6.2). Consider the 2.x series of this package "
     "instead, which builds on Products.CMFCore.explicitacquisition rather "
     "than patching the publisher."
 )

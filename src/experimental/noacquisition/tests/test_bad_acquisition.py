@@ -4,15 +4,14 @@
 import os.path
 import unittest
 
-import pkg_resources
 import six
 from plone.app.testing import TEST_USER_NAME, TEST_USER_PASSWORD
 from plone.testing.z2 import Browser
 from six.moves.urllib.error import HTTPError
 
 try:
-    pkg_resources.get_distribution("plone.app.contenttypes")
-except pkg_resources.DistributionNotFound:
+    import plone.app.contenttypes  # noqa: F401
+except ImportError:
     HAS_PACONTENTTYPES = False
 else:
     HAS_PACONTENTTYPES = True
