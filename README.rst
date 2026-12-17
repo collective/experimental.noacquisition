@@ -86,13 +86,15 @@ Series       Plone               Implementation
 ``1.x``      5.2, 6.0, 6.1, 6.2  monkey patch (**this branch**)
 ============ =================== ==============================================
 
-This is the ``1.x`` series, maintained for Plone 5.2, 6.0, 6.1 and 6.2 (Zope
-< 6.2). Since ``Products.CMFCore`` 3.1 (i.e. Plone 6) Plone also ships a
-native implementation of this same idea, based on the ``IPubAfterTraversal``
-event instead of a monkey patch, and the ``2.x`` series of this package
-builds on that instead. That implementation only inspects the *last*
-traversed object, so it misses acquired content reached **through** a view
-that consumes further path segments -- for instance::
+This is the ``1.x`` series, maintained for Plone 5.2, 6.0, 6.1 and 6.2 (up
+to Zope 6.4, i.e. Plone 6.2.4; a version check refuses to load the patch on
+newer, unverified Zope releases). Since ``Products.CMFCore`` 3.1 (i.e.
+Plone 6) Plone also ships a native implementation of this same idea, based
+on the ``IPubAfterTraversal`` event instead of a monkey patch, and the
+``2.x`` series of this package builds on that instead. That implementation
+only inspects the *last* traversed object, so it misses acquired content
+reached **through** a view that consumes further path segments -- for
+instance::
 
     /folder/acquired_image/@@images/image          served by 2.x, 404 with 1.x
     /folder/acquired_doc/@types/Document           served by 2.x, 404 with 1.x
